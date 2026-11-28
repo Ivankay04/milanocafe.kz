@@ -281,6 +281,12 @@ label.f textarea{resize:vertical;min-height:70px}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px;background:var(--milk-2)}
 .seg label{flex:1;text-align:center;padding:8px 10px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;position:relative}
 .seg input{position:absolute;opacity:0;pointer-events:none}
+.zones{margin-top:12px;display:grid;gap:6px}
+.zones .zt{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+.zone{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;font-size:14px;background:#fff}
+.zone input{accent-color:var(--blue);width:16px;height:16px;margin:0}
+.zone span{flex:1}.zone b{font-weight:600;color:var(--blue);white-space:nowrap}
+.zone.on{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
 .seg label:has(input:checked){background:var(--blue);color:var(--milk-2)}
 .seg label:has(input:disabled){opacity:.45;cursor:not-allowed}
 .seg label:has(input:focus-visible){outline:2px solid var(--accent)}
@@ -401,7 +407,7 @@ pre.msg{white-space:pre-wrap;word-break:break-word;background:var(--paper);borde
     </div>
     <div class="tabs" id="tabs" role="toolbar"></div>
     <div id="menuList"></div>
-    <p class="packnote" data-kk='Өзімен алып кету және жеткізу кезінде қаптама құны қосылады: пицца — 150 тг, сорпалар мен ыстық тағамдар — 100 тг, салаттар мен тіскебасарлар — 80 тг, сусындар — 50 тг. Риддер бойынша жеткізу — 600 тг, 7 000 тг-ден бастап — тегін.'>При заказе с собой и на доставку добавляется стоимость упаковки: пицца — 150 тг, супы и горячее — 100 тг, салаты и закуски — 80 тг, напитки — 50 тг. Доставка по Риддеру — 600 тг, при заказе от 7 000 тг — бесплатно.</p>
+    <p class="packnote" data-kk='Өзімен алып кету және жеткізу кезінде қаптама құны қосылады: пицца — 150 тг, сорпалар мен ыстық тағамдар — 100 тг, салаттар мен тіскебасарлар — 80 тг, сусындар — 50 тг. Жеткізу: қала бойынша — 600 тг, 7-шағын аудан мен Ботаника — 1 000 тг, Екінші аудан — 1 500 тг. 7 000 тг-ден бастап қала бойынша тегін, қалған аймақтарға 30% жеңілдік.'>При заказе с собой и на доставку добавляется стоимость упаковки: пицца — 150 тг, супы и горячее — 100 тг, салаты и закуски — 80 тг, напитки — 50 тг. Доставка: по городу — 600 тг, 7-й микрорайон и Ботаника — 1 000 тг, Второй район — 1 500 тг. От 7 000 тг по городу бесплатно, в остальные зоны — скидка 30%.</p>
   </div>
 </section>
 
@@ -416,7 +422,7 @@ pre.msg{white-space:pre-wrap;word-break:break-word;background:var(--paper);borde
       <div>
         <div class="today" id="today"></div>
         <div class="combos" id="combos"></div>
-        <p class="lunchnote" data-kk='Түскі ас жұмыс күндері 12:00-ден 15:00-ге дейін. Өзімен алып кету және жеткізу бағасына қаптама кіреді. 3 түскі астан бастап жеткізу тегін. Кеңсеге: тапсырыс 11:00-ге дейін, 12:00–14:00 аралығында жеткіземіз.'>Обеды по будням с 12:00 до 15:00. Цена с собой и с доставкой уже включает упаковку. Доставка бесплатно от 3 обедов. В офис: заказ до 11:00, привозим с 12:00 до 14:00.</p>
+        <p class="lunchnote" data-kk='Түскі ас жұмыс күндері 12:00-ден 15:00-ге дейін. Өзімен алып кету және жеткізу бағасына қаптама кіреді. 3 түскі астан бастап қала бойынша жеткізу тегін, алыс аймақтарға 30% жеңілдік. Кеңсеге: тапсырыс 11:00-ге дейін, 12:00–14:00 аралығында жеткіземіз.'>Обеды по будням с 12:00 до 15:00. Цена с собой и с доставкой уже включает упаковку. От 3 обедов доставка по городу бесплатно, в дальние зоны — скидка 30%. В офис: заказ до 11:00, привозим с 12:00 до 14:00.</p>
       </div>
     </div>
   </div>
@@ -567,7 +573,14 @@ const CONFIG = {
   open: "09:00", lastOrder: "19:30",
   yandexMap: "https://yandex.kz/maps/29498/ridder/house/3_shi_shaghyn_audan_9/bEoYcg5oQUQOQFtqfX9zeH5ibA==/",
   legal: {ru:"ИП Кайгородов · ИИН 040204551300 · Юр. адрес: г. Риддер, пр. Независимости, 27, офис 2", kk:"ЖК Кайгородов · ЖСН 040204551300 · Заңды мекенжайы: Риддер қ., Тәуелсіздік даңғылы, 27, 2-кеңсе"},
-  minOrder: 3000, deliveryFee: 600, freeFrom: 7000,   // доставка по Риддеру; бесплатно от суммы блюд (без упаковки)
+  minOrder: 3000, deliveryFee: 600, freeFrom: 7000,   // от суммы блюд (без упаковки): по городу бесплатно, дальние зоны −30%
+  // зоны доставки: по городу бесплатно от freeFrom или от lunchFreeFrom обедов, дальние — скидка farDiscount
+  zones: [
+    {id:"city", ru:"По городу", kk:"Қала бойынша", fee:600, hint:["",""]},
+    {id:"z7",   ru:"7-й микрорайон, Ботаника", kk:"7-шағын аудан, Ботаника", fee:1000, hint:["",""]},
+    {id:"z2",   ru:"Второй район, за город", kk:"Екінші аудан, қала сыртында", fee:1500, hint:["",""]}
+  ],
+  farDiscount: 0.3,
   lunchFreeFrom: 3,                 // бесплатная доставка от стольких обедов в заказе
   breakfast: ["09:00","12:00"],     // завтраки заказываются только в это время
   // упаковка за 1 шт. при заказе с собой и на доставку; обеды и наборы — уже в цене
@@ -826,7 +839,7 @@ const KK_TAG = {"фирменная": "фирмалық", "фирменный": 
 
 const COMBOS = [
  {id:"c1",name:"Обед «Лёгкий»",kk:"«Жеңіл» түскі ас",desc:"суп дня 250 мл, салат дня, хлеб, морс или чай",dkk:"күн сорпасы 250 мл, күн салаты, нан, морс немесе шай",hallPrice:1500,price:1800},
- {id:"c2",name:"Обед «Сытный»",kk:"«Тойымды» түскі ас",desc:"суп дня, горячее дня с гарниром, салат дня, хлеб, морс или чай",dkk:"күн сорпасы, гарнирі бар күннің ыстық тағамы, күн салаты, нан, морс немесе шай",hallPrice:2900,price:3300},
+ {id:"c2",name:"Обед «Сытный»",kk:"«Тойымды» түскі ас",desc:"суп дня, блюдо дня с гарниром, салат дня, хлеб, морс или чай",dkk:"күн сорпасы, гарнирі бар күн тағамы, күн салаты, нан, морс немесе шай",hallPrice:2900,price:3300},
  {id:"c3",name:"Пицца-ланч",kk:"Пицца-ланч",desc:"пицца 25 см (Домашняя, С колбасой, Особая или Миланская), суп или салат дня, напиток",dkk:"25 см пицца (Үй пиццасы, Шұжықты, Ерекше немесе Миланская), күн сорпасы немесе салаты, сусын",hallPrice:2700,price:2900}
 ];
 const SETS = [
@@ -957,7 +970,8 @@ $("#payStep").textContent=CONFIG.courierCard
   :L("Счёт в Kaspi после подтверждения или наличными при получении.","Растаудан кейін Kaspi шоты немесе алған кезде қолма-қол.");
 $("#terms").innerHTML=[
   L(`Минимальный заказ на доставку ${fmt(CONFIG.minOrder)}`,`Жеткізуге ең аз тапсырыс ${fmt(CONFIG.minOrder)}`),
-  L(`Доставка ${fmt(CONFIG.deliveryFee)}, от ${fmt(CONFIG.freeFrom)} или от ${CONFIG.lunchFreeFrom} обедов бесплатно`,`Жеткізу ${fmt(CONFIG.deliveryFee)}, ${fmt(CONFIG.freeFrom)} немесе ${CONFIG.lunchFreeFrom} түскі астан бастап тегін`),
+  L(`Доставка по городу ${fmt(600)}, 7-й мкр и Ботаника ${fmt(1000)}, Второй район ${fmt(1500)}`,`Жеткізу: қала бойынша ${fmt(600)}, 7-шағын аудан мен Ботаника ${fmt(1000)}, Екінші аудан ${fmt(1500)}`),
+  L(`От ${fmt(CONFIG.freeFrom)} или ${CONFIG.lunchFreeFrom} обедов: по городу бесплатно, в дальние зоны −30%`,`${fmt(CONFIG.freeFrom)} немесе ${CONFIG.lunchFreeFrom} түскі астан: қала бойынша тегін, алыс аймақтарға −30%`),
   L("Упаковка с собой и на доставку — отдельной строкой","Өзімен алу мен жеткізуде қаптама бөлек есептеледі"),
   L(`Заказы принимаем до ${CONFIG.lastOrder}`,`Тапсырыстарды ${CONFIG.lastOrder} дейін қабылдаймыз`),
   L(`Самовывоз: ${ADDR}`,`Өзі алып кету: ${ADDR}`)].map(t=>`<span>${t}</span>`).join("");
@@ -975,7 +989,7 @@ function renderLunch(){
   const day=WEEK[d]?d:1;
   $("#lunchTitle").textContent=WEEK[d]?L("Сегодня, ","Бүгін, ")+names[d]:L("Обед в понедельник","Дүйсенбідегі түскі ас");
   const w=(WEEK[d]&&LUNCH_OVERRIDE)||WEEK[day][LANG];
-  const lab=L(["Суп","Горячее","Салат"],["Сорпа","Ыстық тағам","Салат"]);
+  const lab=L(["Суп дня","Блюдо дня","Салат дня"],["Күн сорпасы","Күн тағамы","Күн салаты"]);
   $("#today").innerHTML=lab.map((x,i)=>`<div><small>${x}</small><b>${esc(w[i]||"—")}</b></div>`).join("");
 }
 renderLunch();
@@ -1080,9 +1094,11 @@ const PACK_NAMES={pizza:["Пицца","Пицца"],soup:["Супы","Сорпа
 function packLines(){const g={};for(const k in cart){const c=ALL[k].cat,u=c&&CONFIG.pack[c]||0;if(!u)continue;g[c]=g[c]||{q:0,u};g[c].q+=cart[k]}
   return Object.keys(g).map(c=>({cat:c,ru:PACK_NAMES[c][0],name:L(...PACK_NAMES[c]),q:g[c].q,u:g[c].u,sum:g[c].q*g[c].u}))}
 function lunchCount(){let n=0;for(const k in cart)if(ALL[k].lunch)n+=cart[k];return n}
+const zoneOf=()=>CONFIG.zones.find(z=>z.id===draft.zone)||CONFIG.zones[0];
 function calc(){const{s}=totals();const pl=packLines(),pack=pl.reduce((a,x)=>a+x.sum,0),ln=lunchCount();
-  const free=s>=CONFIG.freeFrom||ln>=CONFIG.lunchFreeFrom;
-  const fee=draft.mode==="pickup"||free?0:CONFIG.deliveryFee;return{s,pack,pl,fee,ln,total:s+pack+fee}}
+  const z=zoneOf(),near=z.id==="city",perk=s>=CONFIG.freeFrom||ln>=CONFIG.lunchFreeFrom;
+  const full=z.fee,fee=draft.mode==="pickup"?0:perk?(near?0:Math.round(full*(1-CONFIG.farDiscount)/10)*10):full;
+  return{s,pack,pl,fee,full,zone:z,near,perk,ln,total:s+pack+fee}}
 function localISO(d){const z=n=>String(n).padStart(2,"0");return`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
 function canAsap(){if(beforeOpen())return false;const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=hm(CONFIG.open)&&m<=hm(CONFIG.lastOrder)}
 
@@ -1091,8 +1107,10 @@ function renderPanel(){
   $("#panelTitle").textContent=step==="cart"?L("Ваш заказ","Сіздің тапсырысыңыз"):step==="form"?L("Оформление","Рәсімдеу"):L("Заказ","Тапсырыс");
   if(!ids.length&&step!=="done"){body.innerHTML=`<p class="empty">${L("Корзина пустая.<br>Добавьте блюда из меню.","Себет бос.<br>Мәзірден тағам қосыңыз.")}</p>`;return}
   if(step==="cart"){
-    const{s,pack,pl,fee,ln,total}=calc();const short=draft.mode==="delivery"&&s<CONFIG.minOrder;
-    const freeHint=fee?L(`До бесплатной доставки осталось ${fmt(CONFIG.freeFrom-s)}`,`Тегін жеткізуге дейін ${fmt(CONFIG.freeFrom-s)} қалды`)+(ln?L(` или ещё ${CONFIG.lunchFreeFrom-ln} ${CONFIG.lunchFreeFrom-ln===1?"обед":"обеда"}.`,` немесе тағы ${CONFIG.lunchFreeFrom-ln} түскі ас.`):"."):L("Доставка бесплатная.","Жеткізу тегін.");
+    const{s,pack,pl,fee,full,zone,near,perk,ln,total}=calc();const short=draft.mode==="delivery"&&s<CONFIG.minOrder;
+    const left=L(`осталось ${fmt(CONFIG.freeFrom-s)}`,`${fmt(CONFIG.freeFrom-s)} қалды`)+(ln?L(` или ещё ${CONFIG.lunchFreeFrom-ln} ${CONFIG.lunchFreeFrom-ln===1?"обед":"обеда"}`,` немесе тағы ${CONFIG.lunchFreeFrom-ln} түскі ас`):"");
+    const freeHint=near?(perk?L("Доставка бесплатная.","Жеткізу тегін."):L(`До бесплатной доставки ${left}.`,`Тегін жеткізуге дейін ${left}.`))
+      :(perk?L(`Скидка 30% на доставку в эту зону.`,`Бұл аймаққа жеткізуге 30% жеңілдік.`):L(`До скидки 30% на доставку ${left}.`,`Жеткізуге 30% жеңілдікке дейін ${left}.`));
     const closedNote=beforeOpen()
       ?L(`Кафе открывается ${dayMonth(OPEN_AT)}. Оформите заказ ко времени, начиная с этого дня.`,`Кафе ${dayMonth(OPEN_AT)} ашылады. Тапсырысты сол күннен бастап белгілі уақытқа рәсімдеңіз.`)
       :(!canAsap()?L("Сейчас кухня закрыта. Оформите заказ ко времени — приготовим, когда откроемся.","Қазір ас үй жабық. Тапсырысты белгілі уақытқа рәсімдеңіз, ашылғанда дайындаймыз."):"");
@@ -1102,9 +1120,10 @@ function renderPanel(){
         <label><input type="radio" name="mode" value="delivery" ${draft.mode==="delivery"?"checked":""}>${L("Доставка","Жеткізу")}</label>
         <label><input type="radio" name="mode" value="pickup" ${draft.mode==="pickup"?"checked":""}>${L("Самовывоз","Өзі алып кету")}</label>
       </div>
+      ${draft.mode==="delivery"?`<div class="zones" role="radiogroup"><div class="zt">${L("Куда доставить","Қайда жеткізу")}</div>${CONFIG.zones.map(z=>`<label class="zone ${z.id===zone.id?"on":""}"><input type="radio" name="zone" value="${z.id}" ${z.id===zone.id?"checked":""}><span>${esc(L(z.ru,z.kk))}</span><b>${fmt(z.fee)}</b></label>`).join("")}</div>`:""}
       <div class="sum"><div><span>${L("Блюда","Тағамдар")}</span><span>${fmt(s)}</span></div>
         ${pack?`<details><summary><span>${L("Упаковка","Қаптама")}</span><span>${fmt(pack)}</span></summary>${pl.map(x=>`<div>${esc(x.name)}: ${x.q} × ${fmt(x.u)} = ${fmt(x.sum)}</div>`).join("")}</details>`:""}
-        ${draft.mode==="delivery"?`<div><span>${L("Доставка","Жеткізу")}</span><span>${fee?fmt(fee):L("бесплатно","тегін")}</span></div>`:""}
+        ${draft.mode==="delivery"?`<div><span>${L("Доставка","Жеткізу")}</span><span>${fee&&fee<full?`<s style="opacity:.5;margin-right:6px">${fmt(full)}</s>`:""}${fee?fmt(fee):L("бесплатно","тегін")}</span></div>`:""}
         <div class="total"><span>${L("Итого","Барлығы")}</span><span>${fmt(total)}</span></div></div>
       ${draft.mode==="delivery"?`<p class="hint ${short?"warn":""}">${short?L(`Минимальный заказ на доставку ${fmt(CONFIG.minOrder)}. Добавьте ещё на ${fmt(CONFIG.minOrder-s)}.`,`Жеткізуге ең аз тапсырыс ${fmt(CONFIG.minOrder)}. Тағы ${fmt(CONFIG.minOrder-s)} қосыңыз.`):freeHint}</p>`:`<p class="hint">${L("Заберите заказ в кафе: ","Тапсырысты кафеден алып кетіңіз: ")}${esc(ADDR)}.</p>`}
       ${closedNote?`<p class="hint warn">${closedNote}</p>`:""}
@@ -1113,6 +1132,7 @@ function renderPanel(){
       <button class="btn" type="button" id="toForm" ${short?"disabled":""}>${L("Оформить заказ","Тапсырысты рәсімдеу")}</button>`;
     body.querySelectorAll("input[name=mode]").forEach(r=>r.onchange=()=>{draft.mode=r.value;renderPanel()});
     $("#cutlery").onchange=e=>{draft.cutlery=e.target.checked};
+    body.querySelectorAll("input[name=zone]").forEach(r=>r.onchange=()=>{draft.zone=r.value;save();renderPanel()});
     $("#toForm").onclick=()=>{if(!canAsap())draft.whenMode="time";step="form";renderPanel()};
     return;
   }
@@ -1200,10 +1220,10 @@ function whenText(){
   return d.getDate()+" "+MONTHS_RU[d.getMonth()]+", "+draft.time;
 }
 function orderPayload(){
-  const{s,pack,pl,fee,total}=calc();const del=draft.mode==="delivery";
+  const{s,pack,pl,fee,full,zone,total}=calc();const del=draft.mode==="delivery";
   return{type:"order",lang:LANG,mode:del?"Доставка":"Самовывоз",
     items:Object.keys(cart).map(id=>({name:ALL[id].ru||ALL[id].name,qty:cart[id],price:ALL[id].price})),
-    sum:s,pack,packLines:pl.map(x=>({name:x.ru,qty:x.q,price:x.u})),fee:del?fee:0,total,cutlery:!!draft.cutlery,name:draft.name,phone:draft.phone,
+    sum:s,pack,packLines:pl.map(x=>({name:x.ru,qty:x.q,price:x.u})),fee:del?fee:0,feeFull:del?full:0,zone:del?zone.ru:"",total,cutlery:!!draft.cutlery,name:draft.name,phone:draft.phone,
     address:del?[draft.addr,draft.entr].filter(Boolean).join(", "):"",
     when:whenText(),pay:draft.pay,note:draft.note||"",hp:draft.hp||""};
 }
@@ -1212,7 +1232,7 @@ function orderText(){
   return["Заказ с сайта «Милано»"+(LANG==="kk"?" (каз. версия)":""),p.mode,"",
     ...p.items.map(i=>`• ${i.name} × ${i.qty} = ${fmt(i.price*i.qty)}`),"",
     `Блюда: ${fmt(p.sum)}`,p.pack?`Упаковка: ${fmt(p.pack)} (${p.packLines.map(x=>`${x.name.toLowerCase()} ${x.qty} × ${x.price}`).join(", ")})`:null,
-    p.mode==="Доставка"?`Доставка: ${p.fee?fmt(p.fee):"бесплатно"}`:null,`Итого: ${fmt(p.total)}`,`Приборы: ${p.cutlery?"нужны":"не нужны"}`,"",
+    p.mode==="Доставка"?`Доставка (${p.zone}): ${p.fee?fmt(p.fee):"бесплатно"}${p.fee&&p.fee<p.feeFull?" (−30%)":""}`:null,`Итого: ${fmt(p.total)}`,`Приборы: ${p.cutlery?"нужны":"не нужны"}`,"",
     `Имя: ${p.name}`,`Телефон: ${p.phone}`,p.address?`Адрес: ${p.address}`:null,
     `Когда: ${p.when}`,`Оплата: ${p.pay}`,p.note?`Комментарий: ${p.note}`:null
   ].filter(x=>x!==null).join("\n");
