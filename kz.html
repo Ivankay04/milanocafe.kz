@@ -812,14 +812,14 @@ const KK_UNIT = {"2 шт.": "2 дана", "3 шт.": "3 дана", "3 шарик
 const KK_TAG = {"фирменная": "фирмалық", "фирменный": "фирмалық"};
 
 const COMBOS = [
- {id:"c1",name:"Обед «Лёгкий»",kk:"«Жеңіл» түскі ас",desc:"суп дня 250 мл, салат дня, хлеб, морс или чай",dkk:"күн сорпасы 250 мл, күн салаты, нан, морс немесе шай",hallPrice:1500,price:1800},
- {id:"c2",name:"Обед «Сытный»",kk:"«Тойымды» түскі ас",desc:"суп дня, блюдо дня с гарниром, салат дня, хлеб, морс или чай",dkk:"күн сорпасы, гарнирі бар күн тағамы, күн салаты, нан, морс немесе шай",hallPrice:2900,price:3300},
- {id:"c3",name:"Пицца-ланч",kk:"Пицца-ланч",desc:"пицца 25 см (Домашняя, С колбасой, Особая или Миланская), суп или салат дня, напиток",dkk:"25 см пицца (Үй пиццасы, Шұжықты, Ерекше немесе Миланская), күн сорпасы немесе салаты, сусын",hallPrice:2700,price:2900}
+ {id:"c1",name:"Обед «Лёгкий»",kk:"«Жеңіл» түскі ас",desc:"суп дня 250 мл, салат дня, хлеб, морс или чай",dkk:"күн сорпасы 250 мл, күн салаты, нан, морс немесе шай",hallPrice:1500,price:1900,rosta:"Обед Лёгкий, с собой"},
+ {id:"c2",name:"Обед «Сытный»",kk:"«Тойымды» түскі ас",desc:"суп дня, блюдо дня с гарниром, салат дня, хлеб, морс или чай",dkk:"күн сорпасы, гарнирі бар күн тағамы, күн салаты, нан, морс немесе шай",hallPrice:2900,price:3300,rosta:"Обед Сытный, с собой"},
+ {id:"c3",name:"Пицца-ланч",kk:"Пицца-ланч",desc:"пицца 25 см (Домашняя, С колбасой, Особая или Миланская), суп или салат дня, напиток",dkk:"25 см пицца (Үй пиццасы, Шұжықты, Ерекше немесе Миланская), күн сорпасы немесе салаты, сусын",hallPrice:3300,price:3600,rosta:"Пицца-ланч, с собой"}
 ];
 const SETS = [
- {id:"s1",name:"На двоих",kk:"Екеуге",desc:"пицца 30 см на выбор, салат Царский, 2 морса",dkk:"таңдауыңызша 30 см пицца, Патша салаты, 2 морс",price:4400},
- {id:"s2",name:"Семейный",kk:"Отбасылық",desc:"2 пиццы на выбор, картофель фри, морс 1 л",dkk:"таңдауыңызша 2 пицца, фри картобы, 1 л морс",price:7000},
- {id:"s3",name:"Компания",kk:"Достармен",desc:"3 пиццы на выбор, куриные наггетсы, 2 л морса",dkk:"таңдауыңызша 3 пицца, тауық наггетстері, 2 л морс",price:11500}
+ {id:"s1",name:"На двоих",kk:"Екеуге",desc:"пицца 30 см на выбор, салат Царский, 2 морса",dkk:"таңдауыңызша 30 см пицца, Патша салаты, 2 морс",price:4400,rosta:"Набор На двоих"},
+ {id:"s2",name:"Семейный",kk:"Отбасылық",desc:"2 пиццы на выбор, картофель фри, морс 1 л",dkk:"таңдауыңызша 2 пицца, фри картобы, 1 л морс",price:7000,rosta:"Набор Семейный"},
+ {id:"s3",name:"Компания",kk:"Достармен",desc:"3 пиццы на выбор, куриные наггетсы, 2 л морса",dkk:"таңдауыңызша 3 пицца, тауық наггетстері, 2 л морс",price:11500,rosta:"Набор Компания"}
 ];
 // Обед по дням недели — показывается, если администратор не прислал другой командой /obed
 const WEEK = {
@@ -1029,8 +1029,8 @@ function setTab(cat){
 /* ================== КОРЗИНА ================== */
 const hm=s=>{const[a,b]=s.split(":").map(Number);return a*60+b};
 let cart={};
-try{const s=JSON.parse(localStorage.getItem("milano-cart-4")||"{}");for(const k in s)if(ALL[k]&&!ALL[k].hall)cart[k]=s[k];}catch(e){}
-const save=()=>{try{localStorage.setItem("milano-cart-4",JSON.stringify(cart))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem("milano-cart-5")||"{}");for(const k in s)if(ALL[k]&&!ALL[k].hall)cart[k]=s[k];}catch(e){}
+const save=()=>{try{localStorage.setItem("milano-cart-5",JSON.stringify(cart))}catch(e){}};
 const nowMin=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
 const breakfastNow=()=>nowMin()>=hm(CONFIG.breakfast[0])&&nowMin()<hm(CONFIG.breakfast[1]);
 const BF_HOURS=L("завтраки с 9:00 до 12:00","таңғы ас 9:00-ден 12:00-ге дейін");
@@ -1193,11 +1193,16 @@ function whenText(){
   const d=new Date(draft.date+"T00:00");
   return d.getDate()+" "+MONTHS_RU[d.getMonth()]+", "+draft.time;
 }
+// названия позиций как в Rosta — бот пишет кассиру, что пробить
+const ROSTA_PACK={pizza:"Упаковка пицца",soup:"Упаковка суп",salad:"Упаковка салат",snack:"Упаковка салат",dessert:"Упаковка салат",drinks:"Упаковка напиток"};
+const ROSTA_FEE={city:["Доставка по городу","Доставка по городу"],z7:["Доставка 7 район, Ботаника, старый город","Доставка 7 район, Ботаника, старый город (скидка)"],z2:["Доставка 2 район","Доставка 2 район (скидка)"]};
+const ROSTA_NAME={"Мороженое":"Мороженое (3 шарика)"};
+function rostaName(id){const x=ALL[id],n=x.ru||x.name;return x.rosta||ROSTA_NAME[n]||n}
 function orderPayload(){
   const{s,pack,pl,fee,full,zone,total}=calc();const del=draft.mode==="delivery";
   return{type:"order",lang:LANG,mode:del?"Доставка":"Самовывоз",
-    items:Object.keys(cart).map(id=>({name:ALL[id].ru||ALL[id].name,qty:cart[id],price:ALL[id].price})),
-    sum:s,pack,packLines:pl.map(x=>({name:x.ru,qty:x.q,price:x.u})),fee:del?fee:0,feeFull:del?full:0,zone:del?zone.ru:"",total,cutlery:!!draft.cutlery,name:draft.name,phone:draft.phone,
+    items:Object.keys(cart).map(id=>({name:ALL[id].ru||ALL[id].name,rosta:rostaName(id),qty:cart[id],price:ALL[id].price})),
+    sum:s,pack,packLines:pl.map(x=>({name:x.ru,rosta:ROSTA_PACK[x.cat]||"Упаковка горячее",qty:x.q,price:x.u})),fee:del?fee:0,feeFull:del?full:0,zone:del?zone.ru:"",feeRosta:del&&fee?(ROSTA_FEE[zone.id]||["Доставка","Доставка"])[fee<full?1:0]:"",total,cutlery:!!draft.cutlery,name:draft.name,phone:draft.phone,
     address:del?[draft.addr,draft.entr].filter(Boolean).join(", "):"",
     when:whenText(),pay:draft.pay,note:draft.note||"",hp:draft.hp||""};
 }
